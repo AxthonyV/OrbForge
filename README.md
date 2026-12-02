@@ -111,6 +111,23 @@ than one session is present it asks which one to use instead of guessing.
 4. Activity and stream quests are marked **Manual**. They cannot be scripted and
    have to be completed in the Discord client.
 
+### A worked example
+
+Watching the clock on a video quest, start to finish:
+
+1. The board shows the quest under **Available** with its reward and expiry.
+2. Press **Run**. The card switches to **In Progress** and the runner appears in
+   the sidebar with a percentage that climbs as Discord reports progress.
+3. Leave it alone or switch to another page - the runner keeps going in the
+   background and the tray icon carries the count.
+4. At 100% the card flips to **Completed**. **Claim** sends the claim, and the
+   reward lands in your Discord balance.
+5. The orbs appear under **Progress** in the daily chart, and the claim is
+   written to the activity log with the HTTP status Discord returned.
+
+If the card stalls with a `429`, that is Discord rate limiting. The runner backs
+off and retries on its own; the activity log records each attempt.
+
 ---
 
 ## Configuration
