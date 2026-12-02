@@ -29,6 +29,14 @@ and nothing leaving your disk.
 
 ---
 
+> [!WARNING]
+> **OrbForge is in beta.** It is used daily, but it is not finished software.
+> Discord moves endpoints without warning, quest types appear and disappear, and
+> a runner can stall on something it has never seen before. Keep an eye on the
+> activity log the first few times, and open an issue when something breaks.
+
+---
+
 ## What it is
 
 OrbForge is a desktop quest runner for Discord. It reads the quest board off the
@@ -60,17 +68,63 @@ No sign-up. No license server. No telemetry. No account of its own.
 
 ---
 
+## Requirements
+
+| | |
+|---|---|
+| **Operating system** | Windows 10 or 11, 64-bit |
+| **Runtime** | WebView2. Preinstalled on Windows 11 and on current Windows 10; the installer pulls it in if it is missing. |
+| **Discord** | The desktop client, installed and signed in at least once. That is what leaves a session on disk. |
+| **Disk** | About 10 MB for the program, plus the local database, which grows slowly. |
+| **Network** | Outbound HTTPS to `discord.com` and `cdn.discordapp.com`. |
+| **Permissions** | None. Per-user install, no administrator rights, no service, no driver. |
+
+There is no API key, no token to paste and no `.env` file. Nothing has to be
+configured before the first launch.
+
+---
+
 ## Install
 
-Windows 10 or 11. The WebView2 runtime ships with both.
-
 1. Open **[Releases](https://github.com/AxthonyV/OrbForge/releases/latest)**.
-2. Download the installer for your architecture.
-3. Run it. It installs per user — no administrator rights, no service, no driver.
+2. Download the installer.
+3. Run it.
+
+> [!NOTE]
+> The installer is not code signed, so Windows SmartScreen shows "Windows
+> protected your PC" the first time. Choose **More info**, then **Run anyway**.
+
+---
+
+## First run
 
 The app opens with the board empty for a moment while it scans the Discord
 installations on disk, links the session it finds, and fills the board. If more
 than one session is present it asks which one to use instead of guessing.
+
+1. Let the scan finish. The status pill in the sidebar turns green and names the
+   account it linked.
+2. Anything the board marks as runnable can be started with **Run**, or all of it
+   at once with **Run all**.
+3. **Claim** collects a finished reward. With auto-claim on, that happens on its
+   own as quests complete.
+4. Activity and stream quests are marked **Manual**. They cannot be scripted and
+   have to be completed in the Discord client.
+
+---
+
+## Configuration
+
+There is no config file and no environment variables. Settings live in the app;
+the state lives in one local file:
+
+- **Database:** `%LOCALAPPDATA%\OrbForge\orbforge.db` - quest cache, orb ledger,
+  session history, activity log and your toggles. See
+  [The database](#the-database).
+- **Reset:** close OrbForge and delete that file. It is rebuilt on the next
+  launch and the board repopulates from Discord.
+- **Secrets:** none to set. The session token is read into memory and never
+  written here. See [The token](#the-token).
 
 Building it yourself instead is covered in [Build from source](#build-from-source).
 
@@ -401,12 +455,12 @@ private first — the log holds quest names and status codes, not messages.
 
 ---
 
-## Credits
+## License
+
+MIT. Free, open source, no paid tier, no locked features. The full text is in
+[LICENSE](LICENSE).
 
 Built and maintained by **[AxthonyV](https://github.com/AxthonyV)**.
-
-Released under the [MIT license](LICENSE). Free, open source, no paid tier, no
-locked features.
 
 <div align="center">
 <br>
