@@ -1,0 +1,64 @@
+name: Feature request
+description: Something OrbForge should do and does not.
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check the README's **Limits** section first — activity and stream quests are
+        manual by design, and orb totals are reconstructed from the board rather
+        than fetched, because Discord exposes no balance endpoint.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What you are trying to do, and where the current build gets in the way.
+      placeholder: I have quests on two accounts and switching means closing the app.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you would like
+      description: The behaviour you have in mind. A rough shape is enough.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part of the app
+      options:
+        - Quest board
+        - Running a quest
+        - Claiming a reward
+        - Session detection or account switching
+        - Progress page or statistics
+        - Activity log
+        - Settings
+        - Window, tray or notifications
+        - Documentation
+        - Something else
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you have tried
+      description: Workarounds, other tools, or manual steps. Blank is fine.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched the existing issues and this is not already reported.
+          required: true
+        - label: This is not a request for a paid tier, a subscription or a locked feature.
+          required: true

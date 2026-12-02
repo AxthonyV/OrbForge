@@ -1,0 +1,100 @@
+name: Bug report
+description: Something in OrbForge behaves differently from what it should.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before you post: **never paste a token, a session cookie or a password here.**
+        Nothing in this template needs one, and a posted token is a compromised account.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: The behaviour you saw, as concretely as you can put it.
+      placeholder: I pressed Run all on the quest board and the button did nothing.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+      placeholder: A message saying there was nothing to run.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Numbered, starting from a fresh launch if you can.
+      placeholder: |
+        1. Launch OrbForge
+        2. Let the session link
+        3. Open Quest Board
+        4. Press Run all with no video or play quests pending
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where does it happen
+      options:
+        - Quest board
+        - Running a quest
+        - Claiming a reward
+        - Session detection or account switching
+        - Progress page or statistics
+        - Activity log
+        - Settings
+        - Window, tray or notifications
+        - Build or install
+        - Something else
+    validations:
+      required: true
+
+  - type: textarea
+    id: activity-log
+    attributes:
+      label: Activity log entry
+      description: |
+        Open the Activity page, find the entries around the moment it went wrong,
+        expand them and paste the text. This carries the HTTP status and the
+        server's own message, which is usually the answer.
+      render: text
+    validations:
+      required: false
+
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      description: Run `winver` if you are unsure.
+      placeholder: Windows 11 23H2
+    validations:
+      required: true
+
+  - type: dropdown
+    id: discord-branch
+    attributes:
+      label: Discord branch installed
+      options:
+        - Stable
+        - PTB
+        - Canary
+        - More than one
+        - Not installed
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Screenshots, a recording, or context that did not fit above. Blank is fine.
+    validations:
+      required: false

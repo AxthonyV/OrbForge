@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --sidebar: 245px;
+    --titlebar: 40px;
+  }
+
+  * {
+    border-color: #1e2444;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+  }
+
+  body {
+    @apply bg-bg text-ink font-sans antialiased;
+    font-size: 13px;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: rgba(120, 44, 255, 0.4);
+    color: #fff;
+  }
+
+  button {
+    -webkit-app-region: no-drag;
+  }
+
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+}
+
+@layer components {
+  .drag {
+    -webkit-app-region: drag;
+  }
+
+  .no-drag {
+    -webkit-app-region: no-drag;
+  }
+
+  .panel {
+    @apply rounded-xl border border-line bg-surface shadow-card;
+  }
+
+  .panel-elevated {
+    @apply rounded-xl border border-line bg-elevated shadow-card;
+  }
+
+  .hairline {
+    @apply border border-white/[0.06];
+  }
+
+  .label {
+    @apply text-[10px] font-semibold uppercase tracking-[0.14em] text-muted;
+  }
+
+  .scroll-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #2a3157 transparent;
+  }
+
+  .scroll-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .scroll-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scroll-thin::-webkit-scrollbar-thumb {
+    background: #262d52;
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  .scroll-thin::-webkit-scrollbar-thumb:hover {
+    background: #3a4374;
+    background-clip: content-box;
+  }
+
+  .focus-ring {
+    @apply outline-none ring-0 transition-shadow;
+  }
+
+  .focus-ring:focus-visible {
+    box-shadow:
+      0 0 0 1px #080a18,
+      0 0 0 3px rgba(120, 44, 255, 0.65);
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(96deg, #ffffff 0%, #c4b5fd 46%, #a78bfa 100%);
+  }
+
+  .btn-primary {
+    background-image: linear-gradient(135deg, #8b3dff 0%, #6b1fe0 100%);
+    @apply border border-[#9d5bff]/40 text-white shadow-glow-sm;
+  }
+
+  .btn-primary:hover {
+    background-image: linear-gradient(135deg, #9a53ff 0%, #7529ec 100%);
+  }
+
+  .starfield::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(1.4px 1.4px at 12% 22%, rgba(255, 255, 255, 0.9), transparent 60%),
+      radial-gradient(1.2px 1.2px at 68% 14%, rgba(255, 255, 255, 0.75), transparent 60%),
+      radial-gradient(1px 1px at 34% 68%, rgba(196, 181, 253, 0.8), transparent 60%),
+      radial-gradient(1.6px 1.6px at 86% 62%, rgba(255, 255, 255, 0.7), transparent 60%),
+      radial-gradient(1px 1px at 52% 40%, rgba(255, 255, 255, 0.6), transparent 60%),
+      radial-gradient(1.2px 1.2px at 22% 86%, rgba(167, 139, 250, 0.75), transparent 60%),
+      radial-gradient(1px 1px at 92% 32%, rgba(255, 255, 255, 0.55), transparent 60%),
+      radial-gradient(1.1px 1.1px at 6% 54%, rgba(255, 255, 255, 0.5), transparent 60%);
+    background-repeat: repeat;
+    background-size: 420px 420px;
+    opacity: 0.55;
+    pointer-events: none;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}

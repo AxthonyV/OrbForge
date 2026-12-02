@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" fill="none" role="img" aria-label="OrbForge — Track, Complete, Earn">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#080A18"/>
+      <stop offset="52%" stop-color="#0C1024"/>
+      <stop offset="100%" stop-color="#080A18"/>
+    </linearGradient>
+    <radialGradient id="glow-a" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#782CFF" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#782CFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-b" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb-core" cx="35%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#E9D5FF"/>
+      <stop offset="42%" stop-color="#A78BFA"/>
+      <stop offset="100%" stop-color="#5B21B6"/>
+    </radialGradient>
+    <linearGradient id="orb-ring-a" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="55%" stop-color="#A78BFA"/>
+      <stop offset="100%" stop-color="#782CFF"/>
+    </linearGradient>
+    <linearGradient id="orb-ring-b" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#782CFF"/>
+      <stop offset="60%" stop-color="#C4B5FD"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+    <linearGradient id="rule" x1="0" y1="0" x2="520" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#782CFF" stop-opacity="0.85"/>
+      <stop offset="60%" stop-color="#A78BFA" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="360" fill="url(#bg)"/>
+
+  <ellipse cx="300" cy="150" rx="330" ry="250" fill="url(#glow-a)"/>
+  <ellipse cx="1010" cy="300" rx="300" ry="200" fill="url(#glow-b)"/>
+
+  <g fill="#E8EAF6">
+    <circle cx="120" cy="52" r="1.4" opacity="0.55"/>
+    <circle cx="248" cy="34" r="1.0" opacity="0.35"/>
+    <circle cx="404" cy="76" r="1.2" opacity="0.45"/>
+    <circle cx="612" cy="40" r="1.5" opacity="0.30"/>
+    <circle cx="760" cy="88" r="1.0" opacity="0.40"/>
+    <circle cx="918" cy="46" r="1.3" opacity="0.50"/>
+    <circle cx="1082" cy="80" r="1.1" opacity="0.32"/>
+    <circle cx="1206" cy="38" r="1.4" opacity="0.44"/>
+    <circle cx="176" cy="300" r="1.2" opacity="0.38"/>
+    <circle cx="352" cy="330" r="1.0" opacity="0.28"/>
+    <circle cx="540" cy="296" r="1.3" opacity="0.34"/>
+    <circle cx="702" cy="336" r="1.1" opacity="0.26"/>
+    <circle cx="880" cy="304" r="1.4" opacity="0.40"/>
+    <circle cx="1044" cy="330" r="1.0" opacity="0.30"/>
+    <circle cx="1178" cy="292" r="1.2" opacity="0.36"/>
+    <circle cx="66" cy="176" r="1.0" opacity="0.30"/>
+    <circle cx="1234" cy="196" r="1.2" opacity="0.34"/>
+  </g>
+
+  <g transform="translate(96 96) scale(3.5)">
+    <circle cx="24" cy="24" r="10.5" fill="url(#orb-core)"/>
+    <circle cx="20.5" cy="20.5" r="3.4" fill="#fff" opacity="0.35"/>
+    <ellipse cx="24" cy="24" rx="21" ry="8.2" transform="rotate(-24 24 24)" stroke="url(#orb-ring-a)" stroke-width="2.1" opacity="0.95"/>
+    <ellipse cx="24" cy="24" rx="17" ry="6.2" transform="rotate(32 24 24)" stroke="url(#orb-ring-b)" stroke-width="1.5" opacity="0.8"/>
+    <circle cx="40.5" cy="15.5" r="1.7" fill="#22D3EE"/>
+    <circle cx="7.5" cy="33" r="1.3" fill="#A78BFA"/>
+  </g>
+
+  <text x="300" y="178" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="82" font-weight="800" letter-spacing="-2.5">
+    <tspan fill="#E8EAF6">Orb</tspan><tspan fill="#A78BFA">Forge</tspan>
+  </text>
+
+  <rect x="302" y="204" width="520" height="1.4" fill="url(#rule)"/>
+
+  <text x="302" y="248" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="600" letter-spacing="6.4" fill="#A78BFA">TRACK · COMPLETE · EARN</text>
+
+  <text x="302" y="288" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" letter-spacing="0.4" fill="#9AA0C4">Discord quest runner for Windows · Tauri 2 · React · Rust</text>
+</svg>

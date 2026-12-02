@@ -1,0 +1,40 @@
+import * as React from "react";
+import { cn } from "@/lib/utils";
+
+/** Dark tooltip on hover/focus. No portal — parents are all overflow-visible. */
+export function Tooltip({
+  label,
+  children,
+  side = "top",
+  className,
+}: {
+  label: string;
+  children: React.ReactNode;
+  side?: "top" | "right";
+  className?: string;
+}) {
+  const [open, setOpen] = React.useState(false);
+  return (
+    <span
+      className="relative inline-flex"
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+      onFocus={() => setOpen(true)}
+      onBlur={() => setOpen(false)}
+    >
+      {children}
+      {open && (
+        <span
+          role="tooltip"
+          className={cn(
+            "pointer-events-none absolute z-50 whitespace-nowrap rounded-md border border-line bg-elevated px-2 py-1 text-[11px] text-ink shadow-card",
+            side === "top" ? "bottom-full left-1/2 mb-2 -translate-x-1/2" : "left-full top-1/2 ml-2 -translate-y-1/2",
+            className,
+          )}
+        >
+          {label}
+        </span>
+      )}
+    </span>
+  );
+}

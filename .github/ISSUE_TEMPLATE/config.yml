@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Read the limits first
+    url: https://github.com/AxthonyV/OrbForge#limits-stated-plainly
+    about: Activity and stream quests are manual by design. Orb totals are reconstructed from the board.
